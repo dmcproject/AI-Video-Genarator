@@ -1,0 +1,655 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII user studio preferences and display profile.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "defaultAspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1"],
+          "maxLength": 8
+        },
+        "defaultQuality": {
+          "type": "string",
+          "enum": ["Standard", "High", "Ultra"],
+          "maxLength": 16
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "ta"],
+          "maxLength": 8
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "defaultAspectRatio", "defaultQuality", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII and role metadata for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"],
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Authorized administrator registry document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "ProviderToggle": {
+      "title": "ProviderToggle",
+      "description": "Administrator-controlled enable/disable state for an AI video provider.",
+      "type": "object",
+      "properties": {
+        "providerId": {
+          "type": "string",
+          "enum": ["google-veo", "kling", "runway", "luma", "pika", "huggingface"],
+          "maxLength": 32
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["providerId", "enabled", "updatedBy", "updatedAt"]
+    },
+    "VideoMetadata": {
+      "title": "VideoMetadata",
+      "description": "Persistent metadata record for a generated AI video stored in server/cloud storage.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "negativePrompt": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["text-to-video", "image-to-video"],
+          "maxLength": 24
+        },
+        "providerId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "providerName": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "modelId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "modelName": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1"],
+          "maxLength": 8
+        },
+        "resolution": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "quality": {
+          "type": "string",
+          "enum": ["Standard", "High", "Ultra"],
+          "maxLength": 16
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "estimatedCostUsd": {
+          "type": "number"
+        },
+        "fileSizeBytes": {
+          "type": "number"
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "downloadUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "prompt",
+        "mode",
+        "providerId",
+        "providerName",
+        "modelId",
+        "modelName",
+        "aspectRatio",
+        "resolution",
+        "quality",
+        "duration",
+        "estimatedCostUsd",
+        "fileSizeBytes",
+        "videoUrl",
+        "downloadUrl",
+        "createdAt"
+      ]
+    },
+    "GenerationHistoryEntry": {
+      "title": "GenerationHistoryEntry",
+      "description": "Audit and analytics log entry for every video generation attempt.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["text-to-video", "image-to-video"],
+          "maxLength": 24
+        },
+        "providerId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "providerName": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "modelId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "modelName": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1"],
+          "maxLength": 8
+        },
+        "resolution": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "quality": {
+          "type": "string",
+          "enum": ["Standard", "High", "Ultra"],
+          "maxLength": 16
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "failed", "cancelled"],
+          "maxLength": 16
+        },
+        "estimatedCostUsd": {
+          "type": "number"
+        },
+        "errorMessage": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "videoId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "prompt",
+        "mode",
+        "providerId",
+        "providerName",
+        "modelId",
+        "modelName",
+        "aspectRatio",
+        "resolution",
+        "quality",
+        "duration",
+        "status",
+        "estimatedCostUsd",
+        "createdAt"
+      ]
+    },
+    "AutoProject": {
+      "title": "AutoProject",
+      "description": "Automated multi-scene AI video production project metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "ta", "bilingual"],
+          "maxLength": 16
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "visualStyle": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1"],
+          "maxLength": 8
+        },
+        "resolution": {
+          "type": "string",
+          "enum": ["720p", "1080p", "4k"],
+          "maxLength": 16
+        },
+        "voiceId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "musicMood": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "videoModelId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "imageModelId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "targetDurationSec": {
+          "type": "number"
+        },
+        "sceneCount": {
+          "type": "number"
+        },
+        "overallStatus": {
+          "type": "string",
+          "enum": ["draft", "scripting", "ready_for_edit", "producing", "completed", "failed", "cancelled"],
+          "maxLength": 32
+        },
+        "currentStage": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "estimatedCostUsd": {
+          "type": "number"
+        },
+        "costApprovedByUser": {
+          "type": "boolean"
+        },
+        "introduction": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "storyline": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "closingMessage": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "callToAction": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "finalVideoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "finalDownloadUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "narrationMixUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "subtitlesSrtUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "musicAudioUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "errorMessage": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "topic",
+        "language",
+        "category",
+        "visualStyle",
+        "aspectRatio",
+        "resolution",
+        "voiceId",
+        "musicMood",
+        "videoModelId",
+        "imageModelId",
+        "targetDurationSec",
+        "sceneCount",
+        "overallStatus",
+        "currentStage",
+        "estimatedCostUsd",
+        "costApprovedByUser",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AutoProjectScene": {
+      "title": "AutoProjectScene",
+      "description": "Individual scene plan, prompts, narration, and generated media references inside an AutoProject.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sceneNumber": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "visualPrompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "imagePrompt": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "cameraMovement": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "lighting": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "characterDescriptions": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "narrationText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "transition": {
+          "type": "string",
+          "enum": ["crossfade", "fadeblack", "slideleft", "wipeleft", "none"],
+          "maxLength": 24
+        },
+        "visualStatus": {
+          "type": "string",
+          "enum": ["pending", "generating", "completed", "failed", "cancelled"],
+          "maxLength": 24
+        },
+        "voiceStatus": {
+          "type": "string",
+          "enum": ["pending", "generating", "completed", "failed"],
+          "maxLength": 24
+        },
+        "referenceImageUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "sceneVideoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "voiceAudioUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "projectId",
+        "ownerId",
+        "sceneNumber",
+        "title",
+        "description",
+        "visualPrompt",
+        "cameraMovement",
+        "lighting",
+        "narrationText",
+        "durationSec",
+        "transition",
+        "visualStatus",
+        "voiceStatus",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User studio preferences keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated user PII and role assignment."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Explicit administrator accounts."
+    },
+    "/providers/{providerId}": {
+      "schema": { "$ref": "#/entities/ProviderToggle" },
+      "description": "Admin-managed provider availability toggles."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoMetadata" },
+      "description": "Persistent metadata for generated videos."
+    },
+    "/generationHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/GenerationHistoryEntry" },
+      "description": "Persistent log of video generation runs and spending."
+    },
+    "/autoProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/AutoProject" },
+      "description": "Persistent project metadata for Automatic AI Video Creator."
+    },
+    "/autoProjects/{projectId}/scenes/{sceneId}": {
+      "schema": { "$ref": "#/entities/AutoProjectScene" },
+      "description": "Per-scene prompts, narration, and generated media references for an AutoProject."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "AI Video Studio",
+  "description": "Professional AI video generation studio powered by Google Gemini and Veo video generation models.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
